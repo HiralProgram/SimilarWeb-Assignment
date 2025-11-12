@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Order_close_date</fullName>
+    <active>false</active>
+    <description>Restrict_Order_close_date</description>
+    <errorConditionFormula>(ISNEW() || NOT(ISNEW()))&amp;&amp;  Projected_Delivery_Date__c &lt; (TODAY() + 5)</errorConditionFormula>
+    <errorDisplayField>Projected_Delivery_Date__c</errorDisplayField>
+    <errorMessage>Projected delivery date should be more than 6 days in future</errorMessage>
+</ValidationRule>

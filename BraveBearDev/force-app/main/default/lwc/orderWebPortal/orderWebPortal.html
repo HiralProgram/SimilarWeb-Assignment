@@ -1,0 +1,81 @@
+<template>
+    <lightning-card title="Order Timeline" icon-name="standard:orders">
+        <div class="slds-var-p-around_medium">
+            <!-- Header Summary -->
+            <div class="slds-box slds-theme_shade slds-var-m-bottom_medium">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="slds-text-title slds-var-m-bottom_xx-small">Overall Status</div>
+                        <lightning-badge label={overallStatus}></lightning-badge>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="slds-text-title slds-var-m-bottom_xx-small">Projected Delivery</div>
+                        <div class="slds-text-body_regular">{formattedDeliveryDate}</div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="slds-text-title slds-var-m-bottom_xx-small">Forecast Status</div>
+                        <span class={forecastBadgeClass}>{forecastLabel}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Steps Timeline -->
+            <template if:true={steps}>
+                <div class="slds-var-m-top_medium">
+                    <template for:each={steps} for:item="step">
+                        <div key={step.Id} class="slds-box slds-var-m-bottom_small">
+                            <div class="slds-grid slds-gutters slds-grid_align-spread">
+                                <div class="slds-col slds-size_3-of-12">
+                                    <div class="slds-text-heading_small">{step.Name}</div>
+                                    <div class="slds-text-body_small slds-text-color_weak">
+                                        Sequence: {step.Sequence__c}
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_3-of-12">
+                                    <lightning-combobox
+                                        name="status"
+                                        label="Status"
+                                        value={step.Status__c}
+                                        options={statusOptions}
+                                        onchange={handleStatusChange}
+                                        data-step-id={step.Id}
+                                        variant="label-hidden">
+                                    </lightning-combobox>
+                                </div>
+                                
+                                <div class="slds-col slds-size_4-of-12">
+                                    <div class="slds-text-body_small">
+                                        <strong>Start:</strong> {step.formattedStartDate}<br/>
+                                        <strong>End:</strong> {step.formattedEndDate}
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-col slds-size_2-of-12">
+                                    <lightning-button-group>
+                                        <lightning-button 
+                                            icon-name="utility:arrowup" 
+                                            variant="neutral"
+                                            onclick={handleMoveUp}
+                                            data-index={step.index}
+                                            disabled={step.isFirst}
+                                            title="Move Up">
+                                        </lightning-button>
+                                        <lightning-button 
+                                            icon-name="utility:arrowdown" 
+                                            variant="neutral"
+                                            onclick={handleMoveDown}
+                                            data-index={step.index}
+                                            disabled={step.isLast}
+                                            title="Move Down">
+                                        </lightning-button>
+                                    </lightning-button-group>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
